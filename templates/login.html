@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Library</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="auth-page">
+        <div class="auth-card">
+
+            <h1>Library.</h1>
+            <h2>Вход в аккаунт</h2>
+
+            <form id="login-form">
+                <input type="email" id="email"
+                       placeholder="Email" required>
+
+                <input type="password" id="password"
+                       placeholder="Пароль" required>
+
+                <button type="submit">Войти</button>
+            </form>
+
+            <p id="error-message"></p>
+
+            <p>Нет аккаунта?
+                <a href="/register">Зарегистрироваться</a>
+            </p>
+
+            <a href="/">Вернуться в каталог</a>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("login-form")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: document.getElementById("email").value,
+                        password: document.getElementById("password").value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    window.location.href = "/";
+                } else {
+                    document.getElementById("error-message").textContent =
+                        data.error || "Ошибка авторизации";
+                }
+            });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} — Library</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="detail-page">
+
+        <a href="/">← Вернуться в каталог</a>
+
+        <div class="detail-card">
+
+            <div class="detail-cover">📚</div>
+
+            <div class="detail-info">
+
+                <h1>{{ book.title }}</h1>
+
+                <p><strong>Автор:</strong> {{ book.author }}</p>
+
+                <p><strong>Жанр:</strong> {{ book.genre }}</p>
+
+                <p><strong>Год издания:</strong> {{ book.year }}</p>
+
+                <h3>Описание книги</h3>
+
+                <p>{{ book.description or "Описание отсутствует" }}</p>
+
+                {% if book.status == "available" %}
+                    <span class="book-status available">
+                        Доступна
+                    </span>
+                {% else %}
+                    <span class="book-status issued">
+                        Выдана
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

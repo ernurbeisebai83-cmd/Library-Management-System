@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library — Электронная библиотека</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Library.</div>
+
+        <nav>
+            <button onclick="showCatalog()">Каталог</button>
+            <button onclick="showHistory()">История</button>
+        </nav>
+
+        <div id="auth-buttons">
+            <button onclick="window.location.href='/login'">Войти</button>
+            <button onclick="window.location.href='/register'">Регистрация</button>
+        </div>
+
+        <div id="user-panel" hidden>
+            <span id="user-name"></span>
+            <button onclick="logout()">Выйти</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span>ЭЛЕКТРОННАЯ БИБЛИОТЕКА</span>
+            <h1>Открой мир книг</h1>
+            <p>Находи любимые книги, изучай новое и управляй своей библиотекой.</p>
+        </section>
+
+        <section id="catalog-section">
+            <div class="section-header">
+                <h2>Каталог книг</h2>
+                <button id="add-book-btn" onclick="window.location.href='/book/add'" hidden>
+                    + Добавить книгу
+                </button>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="search"
+                       placeholder="Название или автор">
+
+                <select id="genre">
+                    <option value="">Все жанры</option>
+                </select>
+
+                <select id="status">
+                    <option value="">Все книги</option>
+                    <option value="available">Доступные</option>
+                    <option value="issued">Выданные</option>
+                </select>
+
+                <button onclick="loadBooks()">Найти</button>
+            </div>
+
+            <div id="books-container" class="books-grid"></div>
+        </section>
+
+        <section id="history-section" hidden>
+            <h2>История выдачи книг</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Пользователь</th>
+                        <th>Книга</th>
+                        <th>Автор</th>
+                        <th>Дата выдачи</th>
+                        <th>Дата возврата</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="notification" hidden></div>
+
+    <footer>
+        <p>© 2026 Library Management System</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

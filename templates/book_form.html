@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление книгой — Library</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="auth-page">
+        <div class="auth-card">
+
+            <h1>Library.</h1>
+
+            <h2>
+                {{ "Редактирование книги" if book else "Добавление книги" }}
+            </h2>
+
+            <form id="book-form">
+
+                <input type="text" id="title"
+                       placeholder="Название книги"
+                       value="{{ book.title if book else '' }}" required>
+
+                <input type="text" id="author"
+                       placeholder="Автор"
+                       value="{{ book.author if book else '' }}" required>
+
+                <input type="text" id="genre"
+                       placeholder="Жанр"
+                       value="{{ book.genre if book else '' }}" required>
+
+                <input type="number" id="year"
+                       placeholder="Год издания"
+                       value="{{ book.year if book else '' }}" required>
+
+                <textarea id="description" rows="5"
+                          placeholder="Описание книги">{{ book.description if book else '' }}</textarea>
+
+                <button type="submit">Сохранить</button>
+
+            </form>
+
+            <p id="error-message"></p>
+
+            <a href="/">Вернуться в каталог</a>
+
+        </div>
+    </div>
+
+    <script>
+        const bookId = Number("{{ book.id if book else 0 }}") || null;
+
+        document.getElementById("book-form")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const response = await fetch(
+                    bookId ? `/api/books/${bookId}` : "/api/books",
+                    {
+                        method: bookId ? "PUT" : "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            title: document.getElementById("title").value,
+                            author: document.getElementById("author").value,
+                            genre: document.getElementById("genre").value,
+                            year: Number(document.getElementById("year").value),
+                            description: document.getElementById("description").value
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    window.location.href = "/";
+                } else {
+                    document.getElementById("error-message").textContent =
+                        data.error || "Ошибка сохранения";
+                }
+            });
+    </script>
+
+</body>
+</html>
